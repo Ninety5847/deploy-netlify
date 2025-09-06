@@ -1,0 +1,95 @@
+/* ==== PRINT LABEL – NEAT OVERRIDES (drop-in) ==== */
+:root{
+  --label-font: 15px;        /* ขนาดตัวอักษรฐาน */
+  --label-gap: 8px;          /* ระยะห่างในกริด */
+  --label-lbl-col: 28mm;     /* ความกว้างคอลัมน์หัวข้อฝั่งซ้าย */
+  --border-soft: #e2e8f0;
+  --text-main: #0f172a;
+  --text-dim:  #334155;
+}
+
+*{ box-sizing:border-box; }
+body{ font-size:var(--label-font); color:var(--text-main); background:#f5f7fb; }
+
+/* กล่องฉลากหลัก */
+.label{
+  width: 185mm;              /* พอดีกับ A4 + margin */
+  margin: 10mm auto;
+  padding: 10mm 12mm;
+  background:#fff;
+  border:1px solid #000;
+  border-radius:12px;
+  display:grid;
+  grid-template-columns: 62% 38%;
+  gap: 12mm;                 /* ช่องว่างซ้าย-ขวา */
+  break-inside: avoid;
+}
+
+/* ฝั่งซ้าย: รายการข้อมูล */
+.left .row{
+  display:grid;
+  grid-template-columns: var(--label-lbl-col) 1fr;
+  gap: var(--label-gap);
+  align-items:start;
+  padding: 4px 0;
+}
+.left .row + .row{ border-top:1px dashed var(--border-soft); }
+.left .row:first-child{ border-top:0; }
+
+.left .lbl{ font-weight:700; color:var(--text-dim); white-space:nowrap; }
+.left .val, .left .val-wrap{ line-height:1.35; }
+.left b{ font-size:1.15em; }
+
+/* ฝั่งขวา: เมตา/ช่วงเวลา/QR */
+.right{ display:grid; grid-template-rows:auto auto auto 1fr auto; gap:10px; }
+.meta{
+  border:1px solid var(--border-soft);
+  border-radius:10px;
+  background:#fff;
+  padding:8px 10px;
+}
+.meta .title{ font-weight:700; }
+.meta .sub{ color:#64748b; margin-top:4px; }
+
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+/* กล่องบับเบิล */
+.bubble{
+  border:1px solid var(--border-soft);
+  border-radius:12px;
+  min-height: 28mm;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center; padding:6px; background:#f8fafc;
+}
+.bubble.small{ min-height: 26mm; }
+
+.icon{ width:16mm; height:16mm; object-fit:contain; margin-bottom:4px; }
+
+/* QR Code */
+.qrBox{
+  border:1px solid var(--border-soft);
+  border-radius:12px;
+  background:#fff;
+  min-height: 42mm;
+  display:flex; align-items:center; justify-content:center;
+  padding:6px;
+}
+
+/* แถบสรุปล่าง */
+.bottom .bubble{ background:#fff; }
+
+/* หน้าใหม่ระหว่างฉลาก (จาก .page-break ของ PHP) */
+.page-break{ height:0; page-break-after:always; break-after:page; }
+
+/* พิมพ์ */
+@media print{
+  body{ background:#fff; }
+  @page{ size:A4 portrait; margin:8mm; }
+  .label{ margin:0 auto 8mm; }
+}
+
+/* --- โหมด Compact (อยากแน่นขึ้นให้เติม class="compact" ที่ <body>) --- */
+body.compact{ --label-font: 14px; --label-lbl-col: 24mm; --label-gap:6px; }
+body.compact .bubble{ min-height:24mm; }
+body.compact .icon{ width:12mm; height:12mm; }
+body.compact .qrBox{ min-height:36mm; }

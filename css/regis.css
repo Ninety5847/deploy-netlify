@@ -1,0 +1,134 @@
+/* ====== Meditag Register - regis.css ====== */
+:root{
+  --primary:#1F9BD1;
+  --primary-dark:#0B3A53;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --text:#0B3A53;
+  --muted:#64748b;
+  --ring:rgba(31,155,209,.35);
+  --shadow:0 12px 28px rgba(13,38,59,.15);
+  --radius:16px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai","Kanit","Prompt",Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(31,155,209,.15), transparent),
+    radial-gradient(800px 400px at -10% 110%, rgba(11,58,83,.12), transparent),
+    var(--bg);
+  display:grid;
+  place-items:center;
+  padding:24px;
+  overflow-x:hidden;
+}
+
+/* decorative background blob (optional) */
+.re_bg{
+  position:fixed; inset:-20% -10% auto auto; width:70vmax; height:70vmax;
+  background:radial-gradient(circle at 30% 30%, rgba(43,178,232,.25), transparent 60%),
+             radial-gradient(circle at 70% 60%, rgba(11,58,83,.18), transparent 65%);
+  filter:blur(40px); opacity:.6; pointer-events:none; z-index:-1;
+}
+
+/* the form card */
+form{
+  width:min(92vw,520px);
+  background:var(--card);
+  border:1px solid rgba(11,58,83,.06);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:28px 24px 24px;
+}
+
+form h1{
+  margin:0 0 12px;
+  text-align:center;
+  font-weight:800;
+  font-size:clamp(1.35rem,1.05rem + 1.2vw,1.9rem);
+  letter-spacing:.2px;
+}
+
+/* fields */
+form > div{ margin-top:12px }
+
+input[type="text"],
+input[type="email"],
+input[type="password"]{
+  width:100%;
+  border:1px solid #e2e8f0;
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:16px;
+  background:#fff;
+  color:var(--text);
+  outline:none;
+  transition:border-color .2s, box-shadow .2s, background-color .2s;
+}
+input::placeholder{ color:#94a3b8 }
+input:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 4px var(--ring);
+}
+
+/* button & link */
+button[type="submit"]{
+  width:100%;
+  margin-top:16px;
+  padding:12px 16px;
+  border:0;
+  border-radius:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  background:linear-gradient(135deg,var(--primary),#2bb2e8);
+  color:#fff;
+  cursor:pointer;
+  transition:transform .06s, filter .2s, box-shadow .2s;
+  box-shadow:0 8px 18px rgba(31,155,209,.35);
+}
+button[type="submit"]:hover{ filter:brightness(1.05) }
+button[type="submit"]:active{ transform:translateY(1px) }
+
+a{
+  display:block;
+  margin-top:12px;
+  text-align:center;
+  color:var(--primary-dark);
+  text-decoration:none;
+  font-weight:600;
+}
+a:hover{text-decoration:underline}
+
+/* helper messages (useในภายหลังถ้ามี) */
+.msg{ margin-top:8px; font-size:.92rem; color:var(--muted) }
+.msg.error{ color:#b91c1c }
+.msg.success{ color:#15803d }
+
+/* small screens */
+@media (max-width:360px){
+  form{ padding:22px 16px }
+}
+
+/* optional dark mode */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#07131a; --card:#0b1c26; --text:#dbe7ef; --muted:#94a3b8;
+    --ring:rgba(43,178,232,.25);
+  }
+  body{
+    background:
+      radial-gradient(1000px 500px at 80% -10%, rgba(31,155,209,.18), transparent),
+      radial-gradient(700px 400px at -10% 110%, rgba(11,58,83,.25), transparent),
+      var(--bg);
+  }
+  form{ border-color:rgba(255,255,255,.06) }
+  input[type="text"],input[type="email"],input[type="password"]{
+    background:#0f2531; border-color:#163545; color:var(--text)
+  }
+  input::placeholder{ color:#7aa6be }
+}

@@ -1,0 +1,156 @@
+/* ====== Global / Background ====== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root{
+  --blue-1:#56CCF2;      /* ฟ้าอ่อน */
+  --blue-2:#1E88E5;      /* ฟ้าเข้ม */
+  --teal:#22C1C3;        /* เขียวอมฟ้า */
+  --ink:#0f172a;         /* ตัวอักษร */
+  --muted:#64748b;       /* ตัวอักษรอ่อน */
+  --line:#e6eef7;        /* เส้นคั่น */
+  --card:#ffffff;        /* พื้นการ์ด */
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  
+    padding-top:72px;
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color:var(--ink);
+}
+/* พื้นหลังฟ้าแบบภาพตัวอย่าง */
+.blue-bg{
+
+  margin:0;
+  /* ล็อกพื้นหลังให้เนียนเวลาเลื่อน */
+  background-attachment: fixed, fixed, fixed;
+  background-image:
+    radial-gradient(1200px 900px at 22% 88%, rgba(24, 119, 206, .70) 0%, rgba(24,119,206,0) 62%),
+    radial-gradient(900px 700px at 82% 18%, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 58%),
+    /* ไล่สีหลักจากฟ้าอ่อนไปฟ้าเข้ม */
+    linear-gradient(180deg, #cfefff 0%, #b6e6ff 18%, #93d7ff 40%, #6cc4ff 62%, #4fb6fb 78%, #3db0f5 90%, #3fd1f8 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat;
+}
+
+
+
+/* ====== Layout / Card ====== */
+.container{ max-width:980px; margin:0 auto; }
+h1{ margin:8px 0 14px; text-align:center; font-size:24px; font-weight:700; color:#133a63; }
+
+.card{
+  background:var(--card);
+  border-radius:18px;
+  box-shadow:0 18px 60px rgba(16,112,202,.18);
+  padding:18px;
+}
+
+/* ====== Grid ====== */
+.grid{ display:grid; gap:10px; grid-template-columns:repeat(12,1fr); }
+.col-4{ grid-column:span 4; }
+.col-6{ grid-column:span 6; }
+.col-8{ grid-column:span 8; }
+.col-12{ grid-column:span 12; }
+.mt-16{ margin-top:16px; }
+
+/* ====== Form Elements (ฉลากยา) ====== */
+label{ display:block; font-size:12.5px; color:#2b3e59; margin:0 0 6px; }
+input,select,textarea{
+  width:100%; height:42px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:0 12px;
+  background:#F7FAFF;
+  outline:none;
+  font-size:14.5px;
+}
+textarea{ height:84px; padding:10px 12px; resize:vertical; }
+input:focus,select:focus,textarea:focus{
+  border-color:var(--blue-2);
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(30,136,229,.12);
+}
+
+/* แถบหัวข้อย่อยในฟอร์ม (ข้อมูลผู้ป่วย/รายละเอียดการจ่าย/รายการยา) */
+.pill{
+  display:inline-block;
+  padding:4px 10px;
+  background:#eaf4ff;
+  color:#1e3a5f;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+}
+
+/* กล่องแจ้งเตือนย่อยใต้ช่องค้นยา */
+.note{
+  margin-top:6px;
+  background:#f0f9ff;
+  border:1px dashed #bcdcff;
+  color:#1e3a5f;
+  border-radius:12px;
+  padding:10px;
+  font-size:12.5px;
+}
+
+/* ====== Actions / Buttons ====== */
+.actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:12px; }
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:42px; padding:0 16px;
+  border:none; border-radius:12px; cursor:pointer;
+  font-weight:700; font-size:14.5px;
+}
+.btn-primary{
+  color:#fff;
+  background:linear-gradient(90deg, var(--teal), var(--blue-1), var(--blue-2));
+  box-shadow:0 10px 24px rgba(30,136,229,.32);
+}
+.btn-primary:hover{ filter:brightness(1.06); }
+.btn-secondary{
+  background:#eef6ff; color:#1E88E5; border:1px solid #d7e7ff;
+}
+
+.checkgroup{
+  display:flex;
+  flex-direction: row;
+  flex-wrap: nowrap;        
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;     
+  overflow-x: auto;        
+  -webkit-overflow-scrolling: touch;
+}
+.checkgroup label{
+  display:inline-flex;    
+  align-items:center;
+  gap:8px;
+  margin:0;
+  flex:0 0 auto;           
+}
+
+/* ย่อขนาดเช็คบ็อกซ์ให้เล็ก */
+.checkgroup input[type="checkbox"]{
+  width:14px; height:14px;
+  transform: scale(.85);
+  transform-origin: left center;
+  margin:0;
+  accent-color:#1E88E5;
+}
+
+/* มือถือ: ถ้าอยากให้ตัดบรรทัดได้ค่อยเปิดใช้ */
+@media (max-width: 768px){
+  /* .checkgroup{ flex-wrap:wrap; overflow-x:visible; } */
+}
+
+
+/* ====== Responsive (จอเล็ก) ====== */
+@media (max-width: 720px){
+  .container{ max-width:100%; }
+  .grid{ grid-template-columns:repeat(6,1fr); }
+  .col-8{ grid-column:span 6; }
+  .col-6{ grid-column:span 6; }
+  .col-4{ grid-column:span 6; }
+}

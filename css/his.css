@@ -1,0 +1,143 @@
+/* =========== Meditag • History (his.css) =========== */
+/* Design tokens */
+:root{
+  --primary:#1E88E5;        /* ฟ้าเข้ม */
+  --primary-2:#56CCF2;      /* ฟ้าอ่อน */
+  --ink:#0f172a;            /* ตัวอักษร */
+  --muted:#64748b;          /* ตัวอักษรอ่อน */
+  --line:#e6eef7;           /* เส้นคั่น */
+  --surface:#ffffff;        /* พื้นการ์ด */
+
+  --ring:rgba(30,136,229,.14);
+  --shadow:0 12px 32px rgba(16,112,202,.18);
+  --radius:14px;
+}
+
+/* Base + background */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--ink);
+  font-family: Inter, system-ui, -apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(1200px 900px at 75% 15%, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 58%),
+    radial-gradient(1100px 900px at 35% 85%, rgba(24,119,206,.55) 0%, rgba(24,119,206,0) 62%),
+    linear-gradient(180deg,#cfefff 0%,#b6e6ff 18%,#93d7ff 40%,#6cc4ff 62%,#4fb6fb 78%,#3db0f5 90%,#3fd1f8 100%);
+  padding-top:72px; /* เผื่อความสูง nav */
+}
+
+
+
+/* Layout */
+.container{max-width:1120px;margin:58px auto;padding:0 14px}
+.card{
+  background:var(--surface); border:1px solid var(--line);
+  border-radius:18px; box-shadow:var(--shadow); padding:16px;
+}
+
+/* Search bar with icon */
+.searchbar{
+  display:grid; grid-template-columns: 1fr auto auto; gap:10px; align-items:center;
+  position:relative; margin-bottom:12px;
+}
+.searchbar input{
+  height:44px; border:1px solid var(--line); border-radius:12px;
+  padding:0 12px 0 40px; background:#F7FAFF; font-size:15px; outline:none;
+  transition:border-color .2s, box-shadow .2s, background-color .2s;
+}
+.searchbar input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px var(--ring)}
+/* ไอคอนแว่น */
+.searchbar::before{
+  content:""; position:absolute; left:12px; top:50%; transform:translateY(-50%);
+  width:18px; height:18px; pointer-events:none;
+  background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="%2364758b" viewBox="0 0 24 24"><path d="M10 4a6 6 0 1 1-4.24 10.24l-3.38 3.38a1 1 0 1 1-1.41-1.41l3.38-3.38A6 6 0 0 1 10 4m0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>') no-repeat center/18px;
+}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;
+  font-weight:700;color:#1e3a5f;text-decoration:none}
+.btn:hover{filter:brightness(1.03)}
+.btn.btn-outline-secondary{background:#fff}
+.btn-add{
+  width:44px;padding:0;border:1px solid #bfe6ff;background:linear-gradient(135deg,#53c5f0,#1e88e5);color:#fff;
+  box-shadow:0 8px 18px rgba(30,136,229,.25);
+  border-radius:12px; position:relative;
+}
+.btn-add::before{
+  content:""; width:18px; height:18px;
+  background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M11 11V5a1 1 0 1 1 2 0v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6z"/></svg>') center/18px no-repeat;
+  display:block;
+}
+
+/* Table */
+.table{
+  width:100%; border-collapse:separate; border-spacing:0; background:#fff;
+  border:1px solid var(--line); border-radius:14px; overflow:hidden;
+}
+.table thead th{
+  background:#eef6ff; color:#1e3a5f; font-weight:700; font-size:14px; text-align:left;
+  padding:12px 14px; border-bottom:1px solid var(--line);
+}
+.table tbody td{
+  padding:12px 14px; font-size:14.5px; border-bottom:1px solid var(--line); vertical-align:top;
+}
+.table tbody tr:hover{ background:#f7fbff }
+.muted{color:var(--muted);font-size:12.5px}
+
+/* Action buttons with icons (ไม่ต้องแก้ HTML) */
+.table td:last-child{white-space:nowrap}
+.table td a.btn{height:32px;min-width:32px;padding:0 10px;border-radius:10px;font-weight:600;font-size:13px}
+.table td a.btn + a.btn{margin-left:6px}
+
+/* ดู */
+.table td a.btn[href*="view.php"]{
+  background:#ecf5ff;border-color:#cfe6ff;color:#1E88E5;
+}
+.table td a.btn[href*="view.php"]::before{
+  content:""; width:16px;height:16px; display:inline-block;
+  background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%231E88E5" viewBox="0 0 24 24"><path d="M12 5c5 0 9 3.5 10 7-1 3.5-5 7-10 7S3 15.5 2 12c1-3.5 5-7 10-7zm0 2c-3.9 0-7.2 2.5-8.3 5 1.1 2.5 4.4 5 8.3 5s7.2-2.5 8.3-5C19.2 9.5 15.9 7 12 7zm0 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg>') center/16px no-repeat;
+  margin-right:6px;
+}
+
+/* แก้ไข (ถ้ามีลิงก์ edit.php) */
+.table td a.btn[href*="edit.php"]{
+  background:#eefaf3;border-color:#cfeedd;color:#1c8643;
+}
+.table td a.btn[href*="edit.php"]::before{
+  content:""; width:16px;height:16px; display:inline-block;
+  background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%231c8643" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>') center/16px no-repeat;
+  margin-right:6px;
+}
+
+/* ลบ */
+.table td a.btn[href*="delete.php"]{
+  background:#fff2f2;border-color:#ffd6d6;color:#d11a2a;
+}
+.table td a.btn[href*="delete.php"]::before{
+  content:""; width:16px;height:16px; display:inline-block;
+  background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23d11a2a" viewBox="0 0 24 24"><path d="M6 7h12l-1 14H7L6 7zm3-3h6l1 2H8l1-2z"/></svg>') center/16px no-repeat;
+  margin-right:6px;
+}
+
+/* Responsive */
+@media (max-width: 860px){
+  .searchbar{grid-template-columns: 1fr auto}
+  .btn-add{display:none} /* ถ้าไม่มีปุ่ม + ก็ซ่อนไป */
+  .table{display:block; overflow:auto}
+}
+
+/* Dark mode (optional) */
+@media (prefers-color-scheme: dark){
+  :root{ --ink:#dbe7ef; --muted:#9bb3c3; --surface:#0b1c26; --line:#163545; --ring:rgba(43,178,232,.28) }
+  body{
+    background:
+      radial-gradient(1000px 800px at 75% 15%, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 58%),
+      radial-gradient(1000px 800px at 35% 85%, rgba(24,119,206,.35) 0%, rgba(24,119,206,0) 62%),
+      linear-gradient(180deg,#0a171f 0%, #0b1f2b 30%, #0e2a37 100%);
+  }
+  .card{ box-shadow:0 12px 28px rgba(0,0,0,.35) }
+  .searchbar input{ background:#0f2531; border-color:#163545; color:var(--ink) }
+  .table{ background:#0b1c26; border-color:#163545 }
+  .table thead th{ background:#0f2531; border-color:#163545 }
+  .table tbody td{ border-color:#163545 }
+  .table tbody tr:hover{ background:#0f2531 }
+}
